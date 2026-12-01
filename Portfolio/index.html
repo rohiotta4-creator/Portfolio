@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV - OTTA Rohie Charlotte</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#011104; --ink:#ededf4; --ink-2:#9fd7a3; --line:#155a04;
+  --accent:#19c664; --soft:#cfeccf;
+  --glass:linear-gradient(135deg,rgba(21,13,173,.55),rgba(177,9,171,.4));
+  --ease:cubic-bezier(.19,1,.22,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',sans-serif}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 15% 20%,rgba(3,103,13,.55),transparent 50%),radial-gradient(circle at 85% 80%,rgba(4,128,33,.45),transparent 50%)}
+
+/* barre du haut */
+header{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 4vw;background:rgba(1,17,4,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font-weight:600;font-size:16px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#99d810)}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav a{color:var(--ink);text-decoration:none;font:14px 'DM Sans',sans-serif;padding:6px 14px;border-radius:100px;border:1px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--line);background:rgba(255,255,255,.08);outline:none}
+
+main{position:relative;z-index:1}
+section{padding:80px 7vmin;border-bottom:1px solid rgba(21,90,4,.5)}
+.inner{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+
+h1,h2{font-weight:500;letter-spacing:-.03em;line-height:1.05}
+h1{font-size:clamp(40px,6.5vw,88px)}
+h2{font-size:clamp(32px,4.4vw,56px)}
+.grd{background:linear-gradient(135deg,#fff,#2f7bff 50%,#ebf7e7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{display:inline-block;width:fit-content;background:#1233d9;border:1px solid rgba(175,32,173,.875);padding:7px 16px;border-radius:100px;font:13px 'DM Sans',sans-serif;color:#fff}
+p,li{font-family:'DM Sans',sans-serif;line-height:1.6;color:var(--ink-2);font-size:15px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card h3{font-weight:500;font-size:18px;margin-bottom:4px}
+.card .date{font:12px 'DM Sans',sans-serif;color:var(--soft);margin-bottom:10px;display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+/* accueil */
+.cover{display:grid;grid-template-columns:auto 1fr;gap:6vmin;align-items:center}
+.photo{width:clamp(180px,24vw,300px);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;
+  border:3px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(135deg,#6366f1,#19c664) border-box;
+  display:grid;place-items:center;font-size:64px;color:var(--soft);box-shadow:0 0 60px rgba(65,16,211,.65)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover-info{display:flex;flex-direction:column;gap:20px}
+.contact-line{display:flex;flex-wrap:wrap;gap:10px 22px;font:14px 'DM Sans',sans-serif;color:var(--ink-2)}
+.btn{display:inline-block;background:var(--accent);color:#01120a;padding:12px 22px;border-radius:100px;font:600 14px 'DM Sans',sans-serif;border:none;cursor:pointer;width:fit-content;text-decoration:none}
+.btn:hover,.btn:focus-visible{background:#fff;outline:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--accent)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+
+/* compétences */
+.bar{margin-bottom:16px}
+.bar-top{display:flex;justify-content:space-between;gap:12px;font:14px 'DM Sans',sans-serif;color:var(--ink);margin-bottom:6px}
+.bar-bg{height:6px;border-radius:10px;background:rgba(255,255,255,.12)}
+.bar-bg i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#6366f1,#19c664);width:0;transition:width 1.4s var(--ease)}
+.visible .bar-bg i{width:var(--w)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{padding:8px 16px;border:1px solid var(--line);border-radius:100px;font:14px 'DM Sans',sans-serif;color:var(--ink)}
+.skills-list{list-style:none;display:grid;gap:8px;margin-top:8px}
+
+/* zone CV */
+.cv-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cv-actions input[type=file]{display:none}
+.cv-frame{width:100%;height:80vh;min-height:480px;border:1px solid var(--line);border-radius:20px;background:#0a1f0d}
+.cv-empty{display:grid;place-items:center;text-align:center;padding:40px 20px;height:240px;border:2px dashed var(--line);border-radius:20px}
+.cv-empty p{max-width:420px}
+.hidden{display:none}
+
+footer{position:relative;z-index:1;text-align:center;padding:24px;font:13px 'DM Sans',sans-serif;color:var(--ink-2)}
+
+@media(max-width:800px){
+  header{flex-direction:column;align-items:flex-start;gap:8px}
+  nav{justify-content:flex-start}
+  .cover,.grid2,.grid3{grid-template-columns:1fr}
+  .cover{text-align:center;justify-items:center}
+  .cover-info{align-items:center}
+  .contact-line{justify-content:center}
+  section{padding:60px 20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar-bg i{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><span class="logo"></span> OTTA Rohie Charlotte</div>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#apropos">À propos</a>
+    <a href="#formation">Formation</a>
+    <a href="#experience">Expérience</a>
+    <a href="#competences">Compétences</a>
+    <a href="#mon-cv">Mon CV</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- 1. ACCUEIL -->
+  <section id="accueil">
+    <div class="inner">
+      <div class="cover">
+        <div class="photo">
+          RO
+          <!-- Placez votre photo dans le même dossier que ce fichier et nommez-la photo.png -->
+          <img src="./images/Photo_profil.png" alt="Photo de Rohie Charlotte OTTA" onerror="this.remove()">
+        </div>
+        <div class="cover-info">
+          <span class="tag">Curriculum vitae</span>
+          <h1>OTTA Rohie <span class="grd">Charlotte</span></h1>
+          <p style="font-size:19px">Assistante en Informatique de Gestion, étudiante à l’Institut National des Sciences et de Gestion.</p>
+          <div class="contact-line">
+            <span>📍 Libreville, Gabon</span>
+            <span>✉ rohiotta4@gmail.com</span>
+            <span>☎ +241 76 42 45 60</span>
+          </div>
+          <a class="btn" href="#mon-cv">Voir mon CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. À PROPOS -->
+  <section id="apropos">
+    <div class="inner">
+      <span class="tag">À propos</span>
+      <h2>Qui suis-je ?</h2>
+      <p style="max-width:680px;font-size:17px">Étudiante dynamique en Licence 3 Informatique de Gestion à l’INSG, dotée de compétences en développement web, en modélisation et gestion de bases de données (SQL) ainsi qu’en outils bureautiques. À la recherche d’un stage pratique pour mettre en œuvre mes compétences techniques et participer aux projets de votre entreprise.</p>
+      <div class="grid3">
+        <div class="card"><span class="date">Date de naissance</span><h3>09/09/2004</h3></div>
+        <div class="card"><span class="date">Nationalité</span><h3>Gabonaise</h3></div>
+        <div class="card"><span class="date">Adresse</span><h3>Libreville</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FORMATION -->
+  <section id="formation">
+    <div class="inner">
+      <span class="tag">Formation</span>
+      <h2>Mon parcours scolaire</h2>
+      <div class="grid2">
+        <div class="card"><span class="date">2024 - 2027</span><h3>Licence 3 – Informatique de Gestion</h3><p>Institut National des Sciences et de Gestion, Libreville</p></div>
+        <div class="card"><span class="date">2021 - 2024</span><h3>Baccalauréat – Série A1</h3><p>Lycée Jean Hilaire Aubame Eyeghe, Libreville</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. EXPÉRIENCE -->
+  <section id="experience">
+    <div class="inner">
+      <span class="tag">Expérience</span>
+      <h2>Stages et expériences</h2>
+      <div class="grid2">
+        <div class="card">
+          <span class="date">Juillet 2025 - Septembre 2025</span>
+          <h3>Rayonniste – Stage</h3>
+          <p>LA PRINCESSE</p>
+          <ul style="margin:8px 0 0 18px">
+            <li>Conseils aux clients</li>
+            <li>Nettoyage et organisation des rayons</li>
+            <li>Mise à jour des prix</li>
+          </ul>
+        </div>
+        <div class="card"><span class="date">2025 - 2026</span><h3>Projet académique</h3><p>INSG : création d’un site web.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. COMPÉTENCES -->
+  <section id="competences">
+    <div class="inner">
+      <span class="tag">Compétences</span>
+      <h2>Ce que je sais faire</h2>
+      <div class="grid2">
+        <div class="card">
+          <div class="bar"><div class="bar-top"><span>HTML / CSS</span><span>80%</span></div><div class="bar-bg"><i style="--w:80%"></i></div></div>
+          <div class="bar"><div class="bar-top"><span>Word / Excel</span><span>90%</span></div><div class="bar-bg"><i style="--w:90%"></i></div></div>
+          <div class="bar"><div class="bar-top"><span>Développement web &amp; mobile</span><span>70%</span></div><div class="bar-bg"><i style="--w:70%"></i></div></div>
+          <ul class="skills-list">
+            <li>WordPress (Elementor), notions de Vue.js</li>
+            <li>Bases de données : conception et requêtes SQL (niveau académique)</li>
+            <li>Outils : VS Code</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:14px">Langues</h3>
+          <div class="chips"><span>Français : soutenu</span><span>Anglais : académique</span></div>
+          <h3 style="margin:22px 0 14px">Centres d’intérêt</h3>
+          <div class="chips"><span>Sport</span><span>Lecture</span><span>Musique</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. MON CV (insertion du fichier) -->
+  <section id="mon-cv">
+    <div class="inner">
+      <span class="tag">Mon CV</span>
+      <h2>Consulter et télécharger mon CV</h2>
+      <div class="cv-actions">
+        <a class="btn" id="dl" href="./documents/cv.pdf" download="CV-OTTA-Rohie-Charlotte.pdf">Télécharger le CV</a>
+      </div>
+
+  </section>
+
+  <!-- 7. CONTACT -->
+  <section id="contact" style="border-bottom:none">
+    <div class="inner" style="align-items:center;text-align:center">
+      <span class="tag">Contact</span>
+      <h2>Travaillons <span class="grd">ensemble</span></h2>
+      <p style="max-width:520px">N’hésitez pas à me contacter pour un stage, un emploi ou une simple question.</p>
+      <div class="grid3" style="width:100%">
+        <div class="card"><span class="date">Email</span><h3 style="font-size:16px">rohiotta4@gmail.com</h3></div>
+        <div class="card"><span class="date">Téléphone</span><h3 style="font-size:16px">+241 76 42 45 60</h3></div>
+        <div class="card"><span class="date">Ville</span><h3 style="font-size:16px">Libreville, Gabon</h3></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 OTTA Rohie Charlotte</footer>
+
+<script>
+// Animation des barres de compétences à l'arrivée sur la section
+var comp = document.getElementById('competences');
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(function (e, o) {
+    if (e[0].isIntersecting) { comp.classList.add('visible'); o.disconnect(); }
+  }, { threshold: 0.2 }).observe(comp);
+} else { comp.classList.add('visible'); }
+
+// CV : essaie cv.pdf (même dossier), sinon laisse choisir un fichier
+var frame = document.getElementById('cvFrame');
+var empty = document.getElementById('cvEmpty');
+var dl = document.getElementById('dl');
+
+function showPdf(url) {
+  frame.src = url;
+  frame.classList.remove('hidden');
+  empty.classList.add('hidden');
+}
+
+fetch('cv.pdf', { method: 'HEAD' }).then(function (r) {
+  if (r.ok) showPdf('cv.pdf');
+}).catch(function () {});
+
+document.getElementById('cvfile').addEventListener('change', function (e) {
+  var f = e.target.files[0];
+  if (!f) return;
+  var url = URL.createObjectURL(f);
+  showPdf(url);
+  dl.href = url;
+  dl.download = f.name;
+});
+</script>
+</body>
+</html>
